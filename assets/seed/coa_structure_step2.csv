@@ -1,0 +1,14 @@
+ES,Parties Control,Current Liabilities - ES,0,,
+ES,Agents Control,Current Liabilities - ES,0,,
+ES,Company Money Centers,Current Assets - ES,1,,
+ES,INR Money Centers,Company Money Centers - ES,1,,
+ES,USD Money Centers,Company Money Centers - ES,1,,
+ES,RMB Money Centers,Company Money Centers - ES,1,,
+ES,Money Center Pool - INR,INR Money Centers - ES,0,,INR
+ES,Money Center Pool - USD,USD Money Centers - ES,0,,USD
+ES,Money Center Pool - RMB,RMB Money Centers - ES,0,,CNY
+ES,Custom Expense Heads,Expenses - ES,1,,
+ES,Salary Expense,Custom Expense Heads - ES,0,Expense Account,
+ES,Tax Expense,Custom Expense Heads - ES,0,Expense Account,
+ES,Gifts Expense,Custom Expense Heads - ES,0,Expense Account,
+ES,Charity Expense,Custom Expense Heads - ES,0,Expense Account,
