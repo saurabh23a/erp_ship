@@ -1,0 +1,10 @@
+{
+  "doctype": "Report",
+  "name": "Company Currency View",
+  "report_name": "Company Currency View",
+  "ref_doctype": "GL Entry",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "module": "ERP Ship",
+  "disabled": 0
+}
