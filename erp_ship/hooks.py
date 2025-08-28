@@ -242,3 +242,6 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = [
+    {"dt": "Server Script", "filters": [["reference_doctype", "in", ["Company Account", "Expense Head"]]]}
+]

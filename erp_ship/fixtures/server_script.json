@@ -1,0 +1,40 @@
+[
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2025-08-28 14:26:06.288148",
+  "module": null,
+  "name": "Company Account currency ↔ linked GL currency match",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Company Account",
+  "script": "# Validate: Company Account -> linked_gl_account must be a leaf and currency-matched\r\n\r\ndef is_group_account(account_name: str) -> bool:\r\n    return frappe.db.get_value(\"Account\", account_name, \"is_group\") == 1\r\n\r\ndef get_account_currency(account_name: str):\r\n    return frappe.db.get_value(\"Account\", account_name, \"account_currency\")\r\n\r\nacc = doc.get(\"linked_gl_account\")\r\ndoc_currency = doc.get(\"currency\")\r\n\r\nif not acc:\r\n    frappe.throw(\"Please set Linked GL Account.\")\r\n\r\nif is_group_account(acc):\r\n    frappe.throw(\"Linked GL Account must be a leaf (Is Group = No).\")\r\n\r\nacc_cur = get_account_currency(acc)\r\nif acc_cur and doc_currency and acc_cur != doc_currency:\r\n    frappe.throw(\r\n        f\"Currency mismatch: Linked GL Account currency is {acc_cur}, \"\r\n        f\"but Company Account currency is {doc_currency}. They must match.\"\r\n    )\r\n\r\n# Optional: warn if account is not under \"Company Money Centers\"\r\nparent = frappe.db.get_value(\"Account\", acc, \"parent_account\")\r\nvalid_path = False\r\nwhile parent:\r\n    if \"Company Money Centers\" in parent:\r\n        valid_path = True\r\n        break\r\n    parent = frappe.db.get_value(\"Account\", parent, \"parent_account\")\r\n\r\nif not valid_path:\r\n    frappe.msgprint(\r\n        \"Warning: Linked GL Account is not under 'Company Money Centers'. \"\r\n        \"This is recommended for clarity.\",\r\n        alert=True\r\n    )\r\n",
+  "script_type": "DocType Event"
+ },
+ {
+  "allow_guest": 0,
+  "api_method": null,
+  "cron_format": null,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Server Script",
+  "doctype_event": "Before Save",
+  "enable_rate_limit": 0,
+  "event_frequency": "All",
+  "modified": "2025-08-28 14:21:59.415089",
+  "module": null,
+  "name": "xpense Head → expense_account must be an Expense leaf",
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "reference_doctype": "Expense Head",
+  "script": "# Validate: Expense Head -> expense_account must be an Expense leaf (not a group)\r\n\r\nacc = doc.get(\"expense_account\")\r\nif not acc:\r\n    frappe.throw(\"Please set Expense Account.\")\r\n\r\nis_group = frappe.db.get_value(\"Account\", acc, \"is_group\")\r\nif is_group:\r\n    frappe.throw(\"Expense Account must be a leaf (Is Group = No).\")\r\n\r\nacct_type = frappe.db.get_value(\"Account\", acc, \"account_type\")\r\n# Accept standard \"Expense Account\" (and allow \"Expenses Included In Valuation\" if you ever need it)\r\nif acct_type not in (\"Expense Account\", \"Expenses Included In Valuation\"):\r\n    frappe.throw(\"Expense Account must have account type = 'Expense Account'.\")\r\n",
+  "script_type": "DocType Event"
+ }
+]

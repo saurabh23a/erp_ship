@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:company_account_name",
+ "creation": "2025-08-28 14:00:51.161435",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_sgbo",
+  "company_account_name",
+  "company",
+  "currency",
+  "linked_gl_account",
+  "account_type",
+  "is_active",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_sgbo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company_account_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Company Account Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "ERP Ship",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "INR\nUSD\nCNY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "linked_gl_account",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Linked General Ledger",
+   "options": "Money Center Pool - INR - ES\nMoney Center Pool - USD - ES\nMoney Center Pool - RMB - ES",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account_type",
+   "fieldtype": "Select",
+   "label": "Account Type",
+   "options": "A"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active? "
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "label": "Notes"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-08-28 14:25:00.453493",
+ "modified_by": "Administrator",
+ "module": "ERP Ship",
+ "name": "Company Account",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company_account_name"
+}
