@@ -1,0 +1,10 @@
+{
+  "doctype": "Report",
+  "name": "Party Ledger",
+  "report_name": "Party Ledger",
+  "ref_doctype": "Transaction Entry",
+  "report_type": "Script Report",
+  "is_standard": "Yes",
+  "module": "ERP Ship",
+  "disabled": 0
+}

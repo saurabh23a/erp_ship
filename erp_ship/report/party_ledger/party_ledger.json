@@ -1,0 +1,8 @@
+{
+  "report_name": "Party Ledger",
+  "doctype": "Transaction Entry",
+  "is_query_report": true,
+  "ref_doctype": "Transaction Entry",
+  "report_type": "Query Report",
+  "module": "ERP Ship"
+}
