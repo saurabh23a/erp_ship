@@ -1,60 +1,162 @@
-
 {% extends "templates/web.html" %}
 {% block page_content %}
-<h2>ERP Ship — Quick Launcher</h2>
-<p>This is a simple launcher. Use the tabs below to jump to forms and reports. You must be logged in.</p>
+<style>
+  .es-container { max-width: 1080px; margin: 0 auto; padding: 12px 16px 32px; }
+  .es-topbar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #e5e7eb; padding: 8px 0; display: flex; gap: 8px; align-items: center; }
+  .es-btn { border: 1px solid #d1d5db; padding: 6px 10px; border-radius: 8px; background: #f9fafb; cursor: pointer; }
+  .es-btn:hover { background: #f3f4f6; }
+  .es-tabs { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .es-tab { padding: 8px 12px; border: 1px solid #d1d5db; border-bottom: none; border-radius: 8px 8px 0 0; background: #f9fafb; cursor: pointer; }
+  .es-tab.active { background: #fff; font-weight: 600; }
+  .es-panel { border: 1px solid #d1d5db; border-radius: 0 8px 8px 8px; padding: 16px; margin-top: -1px; }
+  .es-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .es-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #fff; }
+  .es-card h4 { margin: 0 0 8px; font-size: 14px; }
+  .es-links { list-style: none; padding: 0; margin: 0; }
+  .es-links li { margin: 6px 0; }
+  .es-links a { text-decoration: none; }
+  .es-muted { color: #6b7280; font-size: 12px; }
+  .es-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .es-right { margin-left: auto; display: flex; gap: 8px; }
+</style>
 
-<div class="tabs">
-  <ul class="nav nav-tabs">
-    <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#masters">Masters</a></li>
-    <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#txn">Transactions</a></li>
-    <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#reports">Reports</a></li>
-  </ul>
-  <div class="tab-content" style="padding:12px;border:1px solid #ddd;border-top:none;">
-    <div id="masters" class="tab-pane active">
-      <ul>
-        <li><a href="/app/party">Party (List)</a></li>
-        <li><a href="/app/agent">Agent (List)</a></li>
-        <li><a href="/app/expense-head">Expense Head (List)</a></li>
-        <li><a href="/app/company-account">Company Account (List)</a></li>
-        <li><a href="/app/project">Container (Project) (List)</a></li>
-      </ul>
+<div class="es-container">
+  <!-- Sticky header -->
+  <div class="es-topbar">
+    <button class="es-btn" id="es-back">← Back</button>
+    <button class="es-btn" id="es-forward">Forward →</button>
+    <div class="es-right">
+      <a class="es-btn" href="/app" title="Open Desk">Open Desk</a>
+      <a class="es-btn" href="/app/query-report/Company%20Currency%20View" title="Company Currency View">Company View</a>
+      <a class="es-btn" href="/app/query-report/Party%20Ledger" title="Party Ledger">Party Ledger</a>
     </div>
-    <div id="txn" class="tab-pane fade">
-      <ul>
-        <li><a href="/app/transaction-entry">Transaction Entry (List)</a></li>
-        <li><a href="/app/transaction-entry/new-transaction-entry-1">New Transaction Entry</a></li>
-      </ul>
+  </div>
+
+  <!-- Tabs -->
+  <div class="es-tabs" id="es-tabs">
+    <div class="es-tab" data-tab="masters">Masters</div>
+    <div class="es-tab" data-tab="txn">Transactions</div>
+    <div class="es-tab" data-tab="reports">Reports</div>
+  </div>
+
+  <!-- Panels -->
+  <div class="es-panel" id="panel-masters" hidden>
+    <div class="es-grid">
+      <div class="es-card">
+        <h4>Party</h4>
+        <ul class="es-links">
+          <li><a href="/app/party">List</a></li>
+          <li><a href="/app/party/new-party-1">Add New Party</a></li>
+          <li class="es-muted">Manage customers/suppliers equivalent.</li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Agent</h4>
+        <ul class="es-links">
+          <li><a href="/app/agent">List</a></li>
+          <li><a href="/app/agent/new-agent-1">Add New Agent</a></li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Expense Head</h4>
+        <ul class="es-links">
+          <li><a href="/app/expense-head">List</a></li>
+          <li><a href="/app/expense-head/new-expense-head-1">Add New Expense Head</a></li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Company Account</h4>
+        <ul class="es-links">
+          <li><a href="/app/company-account">List</a></li>
+          <li><a href="/app/company-account/new-company-account-1">Add New Company Account</a></li>
+          <li class="es-muted">One currency per account.</li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Container (Project)</h4>
+        <ul class="es-links">
+          <li><a href="/app/project">List</a></li>
+          <li><a href="/app/project/new-project-1">Add New Container</a></li>
+        </ul>
+      </div>
     </div>
-    <div id="reports" class="tab-pane fade">
-      <ul>
-        <li><a href="/app/query-report/Party%20Ledger">Party Ledger</a></li>
-        <li><a href="/app/query-report/Company%20Currency%20View">Company Currency View</a></li>
-        <!-- Add more after you create them:
-             <li><a href="/app/query-report/Agent%20Ledger">Agent Ledger</a></li>
-             <li><a href="/app/query-report/Company%20Account%20Ledger">Company Account Ledger</a></li>
-             <li><a href="/app/query-report/Expense%20Summary">Expense Summary</a></li>
-        -->
-      </ul>
+  </div>
+
+  <div class="es-panel" id="panel-txn" hidden>
+    <div class="es-grid">
+      <div class="es-card">
+        <h4>Transaction Entry</h4>
+        <ul class="es-links">
+          <li><a href="/app/transaction-entry">List</a></li>
+          <li><a href="/app/transaction-entry/new-transaction-entry-1">New Transaction</a></li>
+          <li class="es-muted">Single currency per document; balanced double-entry.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="es-panel" id="panel-reports" hidden>
+    <div class="es-grid">
+      <div class="es-card">
+        <h4>Party Ledger</h4>
+        <ul class="es-links">
+          <li><a href="/app/query-report/Party%20Ledger">Open Report</a></li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Company Currency View</h4>
+        <ul class="es-links">
+          <li><a href="/app/query-report/Company%20Currency%20View">Open Report</a></li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Agent Ledger</h4>
+        <ul class="es-links">
+          <li><a href="/app/query-report/Agent%20Ledger">Open Report</a></li>
+          <li class="es-muted">Will work once you add the Agent Ledger report (Step 10).</li>
+        </ul>
+      </div>
+      <div class="es-card">
+        <h4>Expense Summary</h4>
+        <ul class="es-links">
+          <li><a href="/app/query-report/Expense%20Summary">Open Report</a></li>
+          <li class="es-muted">Will work once you add the Expense Summary report.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-// simple bootstrap-like tab behavior without extra libs
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', function(e){
-    e.preventDefault();
-    document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
-    this.classList.add('active');
-    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('show','active'));
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) { target.classList.add('show','active'); }
-  });
-});
+(function() {
+  const tabs = document.querySelectorAll('.es-tab');
+  const panels = {
+    masters: document.getElementById('panel-masters'),
+    txn: document.getElementById('panel-txn'),
+    reports: document.getElementById('panel-reports')
+  };
+  const setActive = (key) => {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === key));
+    Object.keys(panels).forEach(k => panels[k].hidden = (k !== key));
+  };
+  // Back/Forward buttons
+  document.getElementById('es-back').onclick = () => history.back();
+  document.getElementById('es-forward').onclick = () => history.forward();
+
+  // Tab click → update hash
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const key = t.dataset.tab;
+    if (key) location.hash = '#' + key;
+  }));
+
+  // Hash router (so you can navigate without losing place)
+  const applyHash = () => {
+    const key = (location.hash || '#masters').replace('#','');
+    setActive(panels[key] ? key : 'masters');
+  };
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
 </script>
-<style>
-.nav-tabs .nav-link { cursor:pointer; }
-</style>
 {% endblock %}
 
