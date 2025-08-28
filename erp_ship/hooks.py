@@ -243,5 +243,8 @@ app_license = "mit"
 # }
 
 fixtures = [
-    {"dt": "Server Script", "filters": [["reference_doctype", "in", ["Company Account", "Expense Head"]]]}
+    {"dt": "Server Script", "filters": [["reference_doctype", "in", ["Company Account", "Expense Head", "Project"]]]},
+    {"dt": "Custom Field", "filters": [["dt", "in", ["Project"]]]},
+    {"dt": "Client Script", "filters": [["dt", "in", ["Project"]]]},
+    # (Optional) Saved Report or Workspace if you decide to ship them later
 ]
