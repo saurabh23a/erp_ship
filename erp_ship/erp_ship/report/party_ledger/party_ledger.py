@@ -3,8 +3,8 @@ from frappe.utils import flt
 
 def execute(filters=None):
     filters = filters or {}
-    # Optional filters
     party = filters.get("party")
+    project = filters.get("project")  # <-- new
     from_date = filters.get("from_date")
     to_date = filters.get("to_date")
 
@@ -14,16 +14,19 @@ def execute(filters=None):
         {"label": "Debit", "fieldname": "debit", "fieldtype": "Currency", "width": 120},
         {"label": "Credit", "fieldname": "credit", "fieldtype": "Currency", "width": 120},
         {"label": "Balance", "fieldname": "balance", "fieldtype": "Currency", "width": 140},
+        {"label": "Project", "fieldname": "project", "fieldtype": "Link", "options": "Project", "width": 180},
     ]
 
-    conditions = []
+    conditions = ["party IS NOT NULL"]
     params = {}
-
-    conditions.append("party IS NOT NULL")
 
     if party:
         conditions.append("party = %(party)s")
         params["party"] = party
+
+    if project:
+        conditions.append("project = %(project)s")
+        params["project"] = project
 
     if from_date:
         conditions.append("posting_date >= %(from_date)s")
@@ -37,7 +40,7 @@ def execute(filters=None):
 
     gl = frappe.db.sql(
         f"""
-        SELECT posting_date, party, debit, credit
+        SELECT posting_date, party, debit, credit, project
         FROM `tabGL Entry`
         WHERE {where_clause}
         ORDER BY posting_date ASC, name ASC
@@ -55,7 +58,8 @@ def execute(filters=None):
             "party": row.get("party"),
             "debit": row.get("debit"),
             "credit": row.get("credit"),
-            "balance": running
+            "balance": running,
+            "project": row.get("project"),
         })
 
     return columns, data
